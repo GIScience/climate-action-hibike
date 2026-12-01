@@ -2972,23 +2972,23 @@ testing = ["process-tests", "pytest-xdist", "virtualenv"]
 
 [[package]]
 name = "pytest-recording"
-version = "0.14.0"
+version = "0.15.0"
 description = "A pytest plugin powered by VCR.py to record and replay HTTP traffic"
 optional = false
 python-versions = ">=3.10"
 groups = ["test"]
 files = [
-    {file = "pytest_recording-0.14.0-py3-none-any.whl", hash = "sha256:419f1a9325827987043d01a33a26dcafa69c1744521e1ed1ffa7c7b5fabc865c"},
-    {file = "pytest_recording-0.14.0.tar.gz", hash = "sha256:175f62a71da36c0a019dbee47f92b9fa4c72dea18e215da1488282e8d4d08b35"},
+    {file = "pytest_recording-0.15.0-py3-none-any.whl", hash = "sha256:837de20090e5c043d1377f402eed075ad03d825ffe033f3b5ab95f53b57ece9f"},
+    {file = "pytest_recording-0.15.0.tar.gz", hash = "sha256:af96135d60cad55836192d8e2e4186d00b4712035ead2116790956282c5b0feb"},
 ]
 
 [package.dependencies]
-pytest = ">=3.5.0"
-vcrpy = ">=2.0.1"
+pytest = ">=6.2.5"
+vcrpy = ">=4.0.2"
 
 [package.extras]
-dev = ["pytest-httpbin", "pytest-mock", "requests", "werkzeug (==3.1.8)"]
-tests = ["pytest-httpbin", "pytest-mock", "requests", "werkzeug (==3.1.8)"]
+dev = ["pytest-httpbin", "pytest-mock", "requests", "werkzeug (==3.1.9)"]
+tests = ["pytest-httpbin", "pytest-mock", "requests", "werkzeug (==3.1.9)"]
 
 [[package]]
 name = "python-dateutil"
@@ -4083,4 +4083,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13.5,<3.14"
-content-hash = "e49bf531356a86cb183f810dc069e80f67663b021bda341e22268b2949831948"
+content-hash = "b05416479ea6be53c133c6b3220598233bfcb561935ebbff1521c21d3bb646a6"
