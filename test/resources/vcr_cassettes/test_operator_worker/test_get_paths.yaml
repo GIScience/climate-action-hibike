@@ -15,11 +15,11 @@ interactions:
       content-type:
       - application/json
       host:
-      - http://ohsome-secret-url
+      - https://api.heigit.org
       user-agent:
       - can-hibike-test
     method: POST
-    uri: http://ohsome-secret-url/extraction/features.parquet
+    uri: https://api.heigit.org/ohsome-api/v2/extraction/features.parquet
   response:
     body:
       string: !!binary |
@@ -546,11 +546,11 @@ interactions:
       content-type:
       - application/json
       host:
-      - http://ohsome-secret-url
+      - https://api.heigit.org
       user-agent:
       - can-hibike-test
     method: POST
-    uri: http://ohsome-secret-url/extraction/features.parquet
+    uri: https://api.heigit.org/ohsome-api/v2/extraction/features.parquet
   response:
     body:
       string: !!binary |

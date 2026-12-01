@@ -15,11 +15,11 @@ interactions:
       content-type:
       - application/json
       host:
-      - http://ohsome-secret-url
+      - https://api.heigit.org
       user-agent:
       - climate-action-navigator-bikeability/3.2.0
     method: POST
-    uri: http://ohsome-secret-url/stats/features/count.json
+    uri: https://api.heigit.org/ohsome-api/v2/stats/features/count.json
   response:
     body:
       string: "{\"apiVersion\":\"2.1.1\",\"attribution\":{\"url\":\"https://ohsome.org/copyrights\",\"text\":\"\xA9
@@ -54,11 +54,11 @@ interactions:
       content-type:
       - application/json
       host:
-      - http://ohsome-secret-url
+      - https://api.heigit.org
       user-agent:
       - climate-action-navigator-bikeability/3.2.0
     method: POST
-    uri: http://ohsome-secret-url/extraction/features.parquet
+    uri: https://api.heigit.org/ohsome-api/v2/extraction/features.parquet
   response:
     body:
       string: !!binary |
@@ -588,11 +588,11 @@ interactions:
       content-type:
       - application/json
       host:
-      - http://ohsome-secret-url
+      - https://api.heigit.org
       user-agent:
       - climate-action-navigator-bikeability/3.2.0
     method: POST
-    uri: http://ohsome-secret-url/extraction/features.parquet
+    uri: https://api.heigit.org/ohsome-api/v2/extraction/features.parquet
   response:
     body:
       string: !!binary |
@@ -841,11 +841,11 @@ interactions:
       content-type:
       - application/json
       host:
-      - http://ohsome-secret-url
+      - https://api.heigit.org
       user-agent:
       - climate-action-navigator-bikeability/3.2.0
     method: POST
-    uri: http://ohsome-secret-url/extraction/features.parquet
+    uri: https://api.heigit.org/ohsome-api/v2/extraction/features.parquet
   response:
     body:
       string: !!binary |
@@ -993,11 +993,11 @@ interactions:
       content-type:
       - application/json
       host:
-      - http://ohsome-secret-url
+      - https://api.heigit.org
       user-agent:
       - climate-action-navigator-bikeability/3.2.0
     method: POST
-    uri: http://ohsome-secret-url/extraction/features.parquet
+    uri: https://api.heigit.org/ohsome-api/v2/extraction/features.parquet
   response:
     body:
       string: !!binary |

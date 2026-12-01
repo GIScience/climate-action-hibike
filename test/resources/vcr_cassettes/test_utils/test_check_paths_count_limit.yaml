@@ -15,11 +15,11 @@ interactions:
       content-type:
       - application/json
       host:
-      - http://ohsome-secret-url
+      - https://api.heigit.org
       user-agent:
       - can-hibike-test
     method: POST
-    uri: http://ohsome-secret-url/stats/features/count.json
+    uri: https://api.heigit.org/ohsome-api/v2/stats/features/count.json
   response:
     body:
       string: "{\"apiVersion\":\"2.1.1\",\"attribution\":{\"url\":\"https://ohsome.org/copyrights\",\"text\":\"\xA9

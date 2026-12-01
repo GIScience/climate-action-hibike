@@ -1943,7 +1943,7 @@ pydantic = ">=2.12.5"
 
 [[package]]
 name = "ohsome-py2"
-version = "0.3.2"
+version = "0.5.0"
 description = "Basic Python wrappers for querying data from ohsome API v2"
 optional = false
 python-versions = ">=3.13"
@@ -1961,9 +1961,9 @@ shapely = ">=2.1.2"
 
 [package.source]
 type = "git"
-url = "https://gitlab.heigit.org/climate-action/utilities/ohsome-py2.git"
-reference = "0.3.2"
-resolved_reference = "ecab536e1b14cba406e8d8ad1a616d57dd491a10"
+url = "https://gitlab.heigit.org/climate-action/utilities/ohsome-py2"
+reference = "HEAD"
+resolved_reference = "3a20ac277702419aeb744476649f6e14c41e3d96"
 
 [[package]]
 name = "openrouteservice"
@@ -4057,4 +4057,4 @@ dev = ["pytest", "setuptools"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13.5,<3.14"
-content-hash = "cb2c6d6760bd4bcdc4b127d09c2c99e1a18e5b5d790f775a50f76aa57ef508df"
+content-hash = "31857f0bd5669dd9287f3da1bab1b6e06b63a5fd8fb2e925fecf23f63a599c7d"

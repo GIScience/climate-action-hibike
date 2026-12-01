@@ -12,7 +12,6 @@ from climatoology.base.baseoperator import AoiProperties
 from climatoology.base.computation import ComputationScope
 from climatoology.utility.api import TimeRange
 from climatoology.utility.naturalness import NaturalnessIndex
-from dotenv import load_dotenv
 from mobility_tools.settings import ORSSettings, S3Settings
 from ohsome_py2.client import OhsomeClient
 from shapely import LineString
@@ -21,9 +20,6 @@ from bikeability.components.path_sharing.path_sharing import PathSharing
 from bikeability.core.input import ComputeInputBikeability
 from bikeability.core.operator_worker import OperatorBikeability
 from bikeability.core.settings import Settings
-
-load_dotenv()  # To load the `OHSOME_BASE_URL` environment variable, for recording new cassettes
-pytest_plugins = ('ohsome_py2.test.fixtures',)
 
 
 @pytest.fixture(scope='module')
@@ -34,15 +30,11 @@ def vcr_cassette_dir(request):
 
 
 @pytest.fixture(scope='session')
-def vcr_config(vcr_config_ohsomepy2):
-    vcr_config_ohsomepy2.update(
-        {
-            'filter_headers': ['authorization'],
-            'match_on': ['method', 'scheme', 'host', 'port', 'path', 'query', 'body'],
-        }
-    )
-
-    return vcr_config_ohsomepy2
+def vcr_config():
+    return {
+        'filter_headers': ['authorization'],
+        'match_on': ['method', 'scheme', 'host', 'port', 'path', 'query', 'body'],
+    }
 
 
 @pytest.fixture
@@ -89,6 +81,7 @@ def default_settings() -> Settings:
         naturalness_host='mock-naturalness-host',
         naturalness_port=1234,
         naturalness_path='mock-naturalness-path',
+        ohsome_base_url='https://api.heigit.org/ohsome-api/v2',
     )
     return settings
 
