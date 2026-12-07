@@ -2,6 +2,21 @@
 
 The hiBike plugin, created in cooperation with [Radlobby](https://www.radlobby.at/).
 
+## Starting the plugin
+
+There are two ways how to start the plugin.
+To run a single computation run `poetry run plugin compute --aoi-file resources/aoi-template.geojson`.
+See `poetry run plugin compute --help` for more info on customization.
+To run the plugin as an entity connected to the CA platform, see below.
+
+## Development setup
+
+To run your plugin locally as en entity of the CA platform requires the following setup:
+
+1. Set up the [infrastructure](https://gitlab.heigit.org/climate-action/infrastructure) locally in `devel` mode
+2. Copy your [.env.base_template](.env.base_template) to `.env.base`, [.env_template](.env_template) to `.env`, [.env.ors_template](.env.ors_template) to `.env.ors`, and [.env.s3_template](.env.s3_template) to `.env.s3` and update them
+3. Run `poetry run python bikeability/plugin.py
+
 ## Contributing
 
 To contribute, install the dependencies

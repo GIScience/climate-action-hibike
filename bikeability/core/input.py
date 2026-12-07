@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
 
-class BikeabilityIndicators(Enum):
+class BikeabilityIndicators(StrEnum):
     DETOUR_FACTORS = 'Detour Factors'
     NATURALNESS = 'Greenness'
     SLOPE = 'Slope'
