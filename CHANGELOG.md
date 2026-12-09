@@ -12,10 +12,12 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 - Reintroduce path count check for AOI Size limit ([#186](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/186))
 - Set aoi size limit to area of bounding box of Cologne (roughly) ([#185](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/185))
 - update to mobility-tools v4 and openrouteservice v2.4 changed the base url schema for openrouteservice to default to `https://api.heigit.org`. Some endpoints require prepending `\openrouteservice` to their path, this should not be part of custom base urls to the public instance.
-- Reduce the resolution of the detour factors from h3 level 10 to level 9  ([$443](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/199))
+- Reduce the resolution of the detour factors from h3 level 10 to level 9  ([#199](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/199))
+- Speed `merge_similar_slopes` up based on implementation in mobility-tools ([#198](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/198))
 
 ### Removed
 - Remove the ohsome feature flag and use only ohsome v2
+- Remove `merge_similar_slopes` and implement it in mobility-tools 4.1.0 ([#198](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/198))
 
 ### Fixed
 - use separate color for PathSharing.CarsWithUnknownSpeed([#169](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/169))

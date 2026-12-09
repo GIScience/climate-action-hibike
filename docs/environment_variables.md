@@ -40,12 +40,12 @@ This file contains options pertaining to the s3 storage of high resolution eleva
 The options are defined in [mobility-tools](https://gitlab.heigit.org/climate-action/utilities/mobility-tools/-/blob/2.0.1/mobility_tools/settings.py?ref_type=tags).
 Some defaults are defined in `.env.s3_template` and can be copied over.
 
-| Variable              | Description                                              | Required | Default |
-|-----------------------|----------------------------------------------------------|----------|---------|
-| `S3_ENDPOINT`         | Endpoint to s3 storage with pmtile elevation data        | True     | -       |
-| `S3_ACCESS_KEY`       | Access key for s3 storage                                | True     | -       |
-| `S3_SECRET_KEY`       | Secret key for s3 storage                                | True     | -       |
-| `S3_SECURE`           | Whether to use a secure SSL connection to s3 storage     | False    | `True`  |
-| `S3_BUCKET`           | S3 bucket with highres elevation data                    | True     | -       |
-| `S3_DEM_VERSION`      | Version of the highres elevation data in s3              | True     | -       |
-| `S3_DEFAULT_FILENAME` | Filename for the global fallback elevation pmtiles in s3 | True     | -       |
+| Variable                  | Description                                              | Required | Default                       |
+|---------------------------|----------------------------------------------------------|----------|-------------------------------|
+| `ELEVATION_S3_ENDPOINT`   | Endpoint to s3 storage with pmtile elevation data        | True     | -                             |
+| `ELEVATION_S3_ACCESS_KEY` | Access key for s3 storage                                | True     | -                             |
+| `ELEVATION_S3_SECRET_KEY` | Secret key for s3 storage                                | True     | -                             |
+| `ELEVATION_S3_SECURE`     | Whether to use a secure SSL connection to s3 storage     | False    | `True`                        |
+| `ELEVATION_S3_BUCKET`     | S3 bucket with highres elevation data                    | False    | heigit-highres-elevation-data |
+| `DEM_VERSION`             | Version of the highres elevation data in s3              | False    | 0.0.8                         |
+| `DEFAULT_FILENAME`        | Filename for the global fallback elevation pmtiles in s3 | False    | planet.pmtiles                |
