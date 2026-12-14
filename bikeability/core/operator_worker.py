@@ -1,57 +1,42 @@
 import importlib
 import logging
+from collections.abc import Callable, Generator
+from contextlib import contextmanager
 from datetime import timedelta
+from functools import partial
 from importlib.resources import files
+from itertools import chain
+from multiprocessing.pool import ThreadPool
+from typing import final
 
 import geopandas as gpd
 import pandas as pd
 import shapely
 from climatoology.base.aoi import AreaConstraint
-from climatoology.base.baseoperator import AoiProperties, Artifact, BaseOperator, ComputationResources, LanguageAlpha2
+from climatoology.base.baseoperator import (
+    AoiProperties,
+    Artifact,
+    BaseOperator,
+    ClimatoologyUserError,
+    ComputationResources,
+    LanguageAlpha2,
+)
 from climatoology.base.plugin_info import Concern, CustomAOI, PluginAuthor, PluginInfo, generate_plugin_info
-from climatoology.utility.naturalness import NaturalnessIndex, NaturalnessUtility
+from climatoology.utility.naturalness import NaturalnessUtility
 from mobility_tools.settings import ORSSettings, S3Settings
 from ohsome_py2.client import OhsomeClient
 from shapely import make_valid
 
-from bikeability.components.detour_factors.detour_analysis import (
-    detour_factor_analysis,
-)
-from bikeability.components.dooring_risk.dooring_artifacts import (
-    build_dooring_artifact,
-    build_dooring_risk_stacked_bar_artifact,
-)
-from bikeability.components.dooring_risk.dooring_risk import (
-    get_dooring_risk,
-    parallel_parking_filter,
-)
-from bikeability.components.dooring_risk.dooring_risk_summary import summarise_dooring_risk
-from bikeability.components.naturalness import (
-    build_naturalness_artifact,
-    build_naturalness_summary_bar_artifact,
-    get_naturalness,
-    summarise_naturalness,
-)
-from bikeability.components.path_sharing.path_sharing import (
-    categorize_paths,
-)
-from bikeability.components.path_sharing.path_sharing_artifacts import build_path_sharing_artifact
-from bikeability.components.path_sharing.path_summaries import (
-    build_aoi_summary_category_stacked_bar_artifact,
-    summarise_aoi,
-)
-from bikeability.components.slope.slope_analysis import compute_slope_analysis
-from bikeability.components.smoothness.smoothness import get_smoothness
-from bikeability.components.smoothness.smoothness_artifacts import build_smoothness_artifact
-from bikeability.components.surface_types.surface_types import get_surface_types
-from bikeability.components.surface_types.surface_types_artifacts import build_surface_types_artifact
-from bikeability.components.utils.utils import (
-    check_paths_count_limit,
-    fetch_osm_data,
-    get_buffered_aoi,
-    get_utm_zone,
-    ohsome_filter,
-)
+from bikeability.components.detour_factors.detour_analysis import compute_detour_factors
+from bikeability.components.dooring_risk.dooring_artifacts import compute_dooring_risk
+from bikeability.components.naturalness import compute_naturalness
+from bikeability.components.path_sharing.path_sharing import categorize_paths
+from bikeability.components.path_sharing.path_sharing_artifacts import compute_path_sharing
+from bikeability.components.path_sharing.path_summaries import compute_aoi_summary_category
+from bikeability.components.slope.slope_analysis import compute_slope
+from bikeability.components.smoothness.smoothness_artifacts import compute_smoothness
+from bikeability.components.surface_types.surface_types_artifacts import compute_surface_types
+from bikeability.components.utils.utils import IndicatorError, check_paths_count_limit, fetch_osm_data, ohsome_filter
 from bikeability.core.input import BikeabilityIndicators, ComputeInputBikeability
 from bikeability.core.settings import Settings
 
@@ -191,8 +176,6 @@ class OperatorBikeability(BaseOperator[ComputeInputBikeability]):
     ) -> list[Artifact]:
         log.info(f'Handling compute request: {params.model_dump()} in context: {resources}')
 
-        buffered_aoi = get_buffered_aoi(aoi)
-
         log.debug('Get the number of line paths which Ohsome will return.')
         if self.check_size:
             check_paths_count_limit(aoi, self.ohsome, 500000)
@@ -201,61 +184,69 @@ class OperatorBikeability(BaseOperator[ComputeInputBikeability]):
 
         paths = categorize_paths(paths)
 
-        path_sharing_artifact = build_path_sharing_artifact(paths, resources)
-
-        smoothness_paths = get_smoothness(paths)
-        smoothness_artifact = build_smoothness_artifact(smoothness_paths, resources)
-
-        surface_type_paths = get_surface_types(paths)
-        surface_types_artifact = build_surface_types_artifact(surface_type_paths, resources)
-
-        parallel_car_parking = self.get_parallel_parking(buffered_aoi)
-        dooring_risk_paths = get_dooring_risk(paths, parallel_car_parking)
-        dooring_risk_stacked_bar = summarise_dooring_risk(dooring_risk_paths, get_utm_zone(aoi))
-        dooring_risk_artifact = build_dooring_artifact(dooring_risk_paths, resources)
-        dooring_risk_stacked_bar_artifact = build_dooring_risk_stacked_bar_artifact(dooring_risk_stacked_bar, resources)
-
-        aoi_summary_category_stacked_bar = summarise_aoi(paths, get_utm_zone(aoi))
-        aoi_summary_category_stacked_bar_artifact = build_aoi_summary_category_stacked_bar_artifact(
-            aoi_summary_category_stacked_bar, resources
+        path_sharing: Callable = partial(compute_path_sharing, paths=paths, resources=resources)
+        smoothness: Callable = partial(compute_smoothness, paths=paths, resources=resources)
+        surface_types: Callable = partial(compute_surface_types, paths=paths, resources=resources)
+        dooring_risk: Callable = partial(
+            compute_dooring_risk, aoi=aoi, paths=paths, resources=resources, ohsome=self.ohsome
+        )
+        aoi_category_summary: Callable = partial(
+            compute_aoi_summary_category, aoi=aoi, paths=paths, resources=resources
         )
 
-        artifacts = [
-            path_sharing_artifact,
-            smoothness_artifact,
-            surface_types_artifact,
-            dooring_risk_artifact,
-            dooring_risk_stacked_bar_artifact,
-            aoi_summary_category_stacked_bar_artifact,
-        ]
+        tasks = [path_sharing, smoothness, surface_types, dooring_risk, aoi_category_summary]
 
-        # naturalness
         if BikeabilityIndicators.NATURALNESS in params.optional_indicators:
-            with self.catch_exceptions(indicator_name='Greenness', resources=resources):
-                naturalness_paths = get_naturalness(paths, self.naturalness_utility, NaturalnessIndex.NDVI)
-                naturalness_artifacts = build_naturalness_artifact(naturalness_paths, resources)
-                artifacts.append(naturalness_artifacts)
-                naturalness_summary_bar = summarise_naturalness(
-                    paths=naturalness_paths, projected_crs=get_utm_zone(aoi)
-                )
-                naturalness_summary_bar_artifact = build_naturalness_summary_bar_artifact(
-                    aoi_aggregate=naturalness_summary_bar, resources=resources
-                )
-                artifacts.append(naturalness_summary_bar_artifact)
+            naturalness = partial(
+                compute_naturalness,
+                resources=resources,
+                aoi=aoi,
+                paths=paths,
+                naturalness_utility=self.naturalness_utility,
+            )
+            tasks.append(naturalness)
 
         if BikeabilityIndicators.DETOUR_FACTORS in params.optional_indicators:
-            with self.catch_exceptions(indicator_name=BikeabilityIndicators.DETOUR_FACTORS.value, resources=resources):
-                detour_artifacts = detour_factor_analysis(
-                    aoi, paths, ors_settings=self.ors_settings, resources=resources
-                )
-                artifacts.extend(detour_artifacts)
+            detour_factors = partial(
+                compute_detour_factors, resources=resources, paths=paths, aoi=aoi, ors_settings=self.ors_settings
+            )
+            tasks.append(detour_factors)
 
         if BikeabilityIndicators.SLOPE in params.optional_indicators:
-            with self.catch_exceptions(indicator_name=BikeabilityIndicators.SLOPE.value, resources=resources):
-                slope_artifacts = compute_slope_analysis(paths, self.s3_settings, resources)
-                artifacts.extend(slope_artifacts)
+            slope = partial(compute_slope, resources=resources, paths=paths, s3_settings=self.s3_settings)
+            tasks.append(slope)
 
+        with self.catch_indicator_exceptions(resources):
+            with ThreadPool(processes=4) as pool:
+                results: list[list[Artifact] | None] = pool.map(lambda f: f(), tasks)
+
+        results_without_failures = filter(lambda x: x is not None, results)
+        artifacts = [artifact for artifact in chain.from_iterable(results_without_failures)]
         return artifacts
+
+    @final
+    @staticmethod
+    @contextmanager
+    def catch_indicator_exceptions(computation_resources: ComputationResources) -> Generator[None, None, None]:
+        """
+        Catch any IndicatorErrors in the statements within this context manager, without failing. If the inner code fails,
+        update the dictionary of `resources.artifact_errors` to include an item with:
+        - key: `indicator_name`
+        - value: error message if the exception wrapped by `IndicatorError` is of type `ClimatoologyUserError` (otherwise a generic string)
+
+        Use it as, for example `with catch_indicator_exceptions(computation_resources=resources):
+
+        :param computation_resources: the `ComputationResources` containing computation-specific attributes.
+        """
+        try:
+            yield
+        except IndicatorError as e:
+            if isinstance(e.error, ClimatoologyUserError):
+                msg = str(e.error)
+            else:
+                msg = 'Whoops, something went wrong!'
+            computation_resources.artifact_errors[e.indicator_name] = msg
+            log.error(f'{e.indicator_name} computation failed', exc_info=e)
 
     def get_paths(self, aoi: shapely.MultiPolygon) -> gpd.GeoDataFrame:
         log.debug('Extracting paths')
@@ -279,10 +270,3 @@ class OperatorBikeability(BaseOperator[ComputeInputBikeability]):
         )
 
         return paths  # type: ignore
-
-    def get_parallel_parking(self, aoi: shapely.MultiPolygon) -> gpd.GeoDataFrame:
-        log.debug('Extracting parallel car parking')
-        parking_paths = fetch_osm_data(aoi, parallel_parking_filter('line'), self.ohsome)
-        parking_polygons = fetch_osm_data(aoi, parallel_parking_filter('polygon'), self.ohsome)
-
-        return pd.concat([parking_paths, parking_polygons])  # type: ignore

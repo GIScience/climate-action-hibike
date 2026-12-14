@@ -19,9 +19,22 @@ from plotly.graph_objects import Figure
 from pydantic_extra_types.color import Color
 
 from bikeability.components.utils.colors import ColorCategories
-from bikeability.components.utils.utils import Topics
+from bikeability.components.utils.utils import IndicatorError, Topics
 
 log = logging.getLogger(__name__)
+
+
+def compute_detour_factors(
+    aoi: shapely.MultiPolygon,
+    paths: gpd.GeoDataFrame,
+    resources: ComputationResources,
+    ors_settings: ORSSettings | None,
+) -> list[Artifact] | None:
+    try:
+        detour_artifacts = detour_factor_analysis(aoi, paths, ors_settings=ors_settings, resources=resources)
+        return detour_artifacts
+    except Exception as e:
+        raise IndicatorError(e, indicator_name='Detour Factors')
 
 
 def detour_factor_analysis(

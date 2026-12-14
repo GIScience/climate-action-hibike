@@ -5,8 +5,16 @@ from climatoology.base.artifact import Artifact, ArtifactMetadata, Legend
 from climatoology.base.artifact_creators import create_vector_artifact
 from climatoology.base.computation import ComputationResources
 
-from bikeability.components.surface_types.surface_types import SurfaceType
-from bikeability.components.utils.utils import Topics
+from bikeability.components.surface_types.surface_types import SurfaceType, get_surface_types
+from bikeability.components.utils.utils import IndicatorError, Topics
+
+
+def compute_surface_types(paths: gpd.GeoDataFrame, resources: ComputationResources) -> list[Artifact] | None:
+    try:
+        surface_type_paths = get_surface_types(paths)
+        return [build_surface_types_artifact(surface_type_paths, resources)]
+    except Exception as e:
+        raise IndicatorError(e, indicator_name='Surface Types')
 
 
 def build_surface_types_artifact(

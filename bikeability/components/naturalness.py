@@ -19,9 +19,28 @@ from plotly.graph_objs import Figure
 from pyproj import CRS
 
 from bikeability.components.utils.colors import get_continuous_colors
-from bikeability.components.utils.utils import Topics, calculate_length
+from bikeability.components.utils.utils import IndicatorError, Topics, calculate_length, get_utm_zone
 
 log = logging.getLogger(__name__)
+
+
+def compute_naturalness(
+    resources: ComputationResources,
+    paths: gpd.GeoDataFrame,
+    naturalness_utility: NaturalnessUtility | None,
+    aoi: shapely.MultiPolygon,
+) -> list[Artifact] | None:
+    try:
+        naturalness_paths = get_naturalness(paths, naturalness_utility, NaturalnessIndex.NDVI)
+        naturalness_artifact = build_naturalness_artifact(naturalness_paths, resources)
+        naturalness_summary_bar = summarise_naturalness(paths=naturalness_paths, projected_crs=get_utm_zone(aoi))
+        naturalness_summary_bar_artifact = build_naturalness_summary_bar_artifact(
+            aoi_aggregate=naturalness_summary_bar, resources=resources
+        )
+        return [naturalness_artifact, naturalness_summary_bar_artifact]
+
+    except Exception as e:
+        raise IndicatorError(e, indicator_name='Greenness')
 
 
 def _add_buffer_offset(path_line: shapely.LineString, is_0x: bool) -> shapely.LineString:

@@ -3,11 +3,14 @@ from typing import Dict, Self, override
 
 import geopandas as gpd
 import pandas as pd
+import shapely
 from ohsome_filter_to_sql.main import OhsomeFilter
+from ohsome_py2.client import OhsomeClient
 from pydantic_extra_types import Color
 
 from bikeability.components.path_sharing.path_sharing import PathSharing
 from bikeability.components.utils.colors import ColorCategories
+from bikeability.components.utils.utils import fetch_osm_data
 
 log = logging.getLogger(__name__)
 
@@ -116,6 +119,14 @@ def get_dooring_risk(paths: gpd.GeoDataFrame, parking: gpd.GeoDataFrame) -> gpd.
     dooring_risk_paths = pd.concat([polygon_paths, line_paths_with_parking], ignore_index=True)
 
     return gpd.GeoDataFrame(dooring_risk_paths[['osm_id', 'osm_type', 'geometry', 'dooring_category']])
+
+
+def get_parallel_parking(ohsome: OhsomeClient, aoi: shapely.MultiPolygon) -> gpd.GeoDataFrame:
+    log.debug('Extracting parallel car parking')
+    parking_paths = fetch_osm_data(aoi, parallel_parking_filter('line'), ohsome)
+    parking_polygons = fetch_osm_data(aoi, parallel_parking_filter('polygon'), ohsome)
+
+    return pd.concat([parking_paths, parking_polygons])  # type: ignore
 
 
 def find_nearest_parking(line_paths, parking):

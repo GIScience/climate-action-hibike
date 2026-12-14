@@ -2,12 +2,30 @@ from importlib.resources import read_text
 
 import geopandas as gpd
 import plotly.graph_objects as go
+import shapely
 from climatoology.base.artifact import Artifact, ArtifactMetadata, Legend
 from climatoology.base.artifact_creators import create_plotly_chart_artifact, create_vector_artifact
 from climatoology.base.computation import ComputationResources
+from ohsome_py2.client import OhsomeClient
 
-from bikeability.components.dooring_risk.dooring_risk import DooringRiskCategory
-from bikeability.components.utils.utils import Topics
+from bikeability.components.dooring_risk.dooring_risk import DooringRiskCategory, get_dooring_risk, get_parallel_parking
+from bikeability.components.dooring_risk.dooring_risk_summary import summarise_dooring_risk
+from bikeability.components.utils.utils import IndicatorError, Topics, get_buffered_aoi, get_utm_zone
+
+
+def compute_dooring_risk(
+    aoi: shapely.MultiPolygon, paths: gpd.GeoDataFrame, resources: ComputationResources, ohsome: OhsomeClient
+) -> list[Artifact] | None:
+    try:
+        buffered_aoi = get_buffered_aoi(aoi)
+        parallel_car_parking = get_parallel_parking(aoi=buffered_aoi, ohsome=ohsome)
+        dooring_risk_paths = get_dooring_risk(paths, parallel_car_parking)
+        dooring_risk_stacked_bar = summarise_dooring_risk(dooring_risk_paths, get_utm_zone(aoi))
+        dooring_risk_artifact = build_dooring_artifact(dooring_risk_paths, resources)
+        dooring_risk_stacked_bar_artifact = build_dooring_risk_stacked_bar_artifact(dooring_risk_stacked_bar, resources)
+        return [dooring_risk_artifact, dooring_risk_stacked_bar_artifact]
+    except Exception as e:
+        raise IndicatorError(e, indicator_name='Dooring Risk')
 
 
 def build_dooring_artifact(

@@ -14,9 +14,16 @@ from bikeability.components.detour_factors.detour_analysis import (
     DetourCategory,
     apply_color_and_label,
     build_detour_factor_artifact,
+    compute_detour_factors,
     detour_factor_analysis,
     summarise_detour,
 )
+from bikeability.components.utils.utils import IndicatorError
+
+
+def test_compute_detour_factors_fail(default_aoi, default_paths, compute_resources):
+    with pytest.raises(IndicatorError):
+        compute_detour_factors(aoi=default_aoi, paths=default_paths, ors_settings=None, resources=compute_resources)
 
 
 def test_build_detour_factor_artifact(default_polygon_geometry, compute_resources):

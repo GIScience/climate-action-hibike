@@ -12,6 +12,13 @@ from shapely.ops import transform
 log = logging.getLogger(__name__)
 
 
+class IndicatorError(Exception):
+    def __init__(self, error: Exception, indicator_name: str) -> None:
+        super().__init__()
+        self.error = error
+        self.indicator_name = indicator_name
+
+
 class Topics(StrEnum):
     TRAFFIC = 'traffic'
     SURFACE = 'surface'
@@ -60,6 +67,7 @@ def ohsome_filter(geometry_type: str) -> OhsomeFilter:
     )
 
 
+# TODO we don't really need this function and yet it's called multiple times
 def get_utm_zone(aoi: shapely.MultiPolygon) -> CRS:
     return gpd.GeoSeries(data=aoi, crs='EPSG:4326').estimate_utm_crs()
 

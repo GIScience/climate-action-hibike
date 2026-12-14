@@ -14,6 +14,7 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 - update to mobility-tools v4 and openrouteservice v2.4 changed the base url schema for openrouteservice to default to `https://api.heigit.org`. Some endpoints require prepending `\openrouteservice` to their path, this should not be part of custom base urls to the public instance.
 - Reduce the resolution of the detour factors from h3 level 10 to level 9  ([#199](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/199))
 - Speed `merge_similar_slopes` up based on implementation in mobility-tools ([#198](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/198))
+- Parallelize the execution of all indicator code ([#200](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/169))
 
 ### Removed
 - Remove the ohsome feature flag and use only ohsome v2
@@ -21,6 +22,7 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 
 ### Fixed
 - use separate color for PathSharing.CarsWithUnknownSpeed([#169](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/169))
+- Give error message for all indicator errors ([#191](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/191))
 
 ### Added
 - Standalone mode

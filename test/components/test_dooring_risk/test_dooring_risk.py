@@ -13,6 +13,7 @@ from bikeability.components.dooring_risk.dooring_risk import (
     apply_dooring_filters,
     find_nearest_parking,
     get_dooring_risk,
+    get_parallel_parking,
     parallel_parking_filter,
 )
 from bikeability.components.dooring_risk.dooring_risk_summary import summarise_dooring_risk
@@ -231,3 +232,10 @@ def test_summarise_dooring_risk(default_path_geometry, default_polygon_geometry)
 
     assert isinstance(category_stacked_bar_chart, Figure)
     assert category_stacked_bar_chart['data'][0]['x'] == pytest.approx((66.67,), abs=0.01)
+
+
+@pytest.mark.vcr
+def test_get_parking(ohsome_client, default_aoi):
+    computed_parking_polygon = get_parallel_parking(aoi=default_aoi, ohsome=ohsome_client)
+
+    assert set(computed_parking_polygon.columns) >= {'osm_id', 'osm_type', 'geometry', 'osm_tags'}

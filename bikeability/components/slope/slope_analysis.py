@@ -16,15 +16,25 @@ from plotly.graph_objs import Figure
 
 from bikeability.components.path_sharing.path_sharing import PathSharing
 from bikeability.components.utils.colors import get_continuous_colors
-from bikeability.components.utils.utils import Topics
+from bikeability.components.utils.utils import IndicatorError, Topics
 
 log = logging.getLogger(__name__)
 
 
+def compute_slope(
+    resources: ComputationResources, paths: gpd.GeoDataFrame, s3_settings: S3Settings | None
+) -> list[Artifact] | None:
+    try:
+        slope_artifacts = compute_slope_analysis(paths, s3_settings, resources)
+        return slope_artifacts
+    except Exception as e:
+        raise IndicatorError(e, indicator_name='Slope')
+
+
 def compute_slope_analysis(
-    paths: gpd.GeoDataFrame, s3settings: S3Settings | None, resources: ComputationResources, segment_length: float = 30
+    paths: gpd.GeoDataFrame, s3_settings: S3Settings | None, resources: ComputationResources, segment_length: float = 30
 ) -> list[Artifact]:
-    if s3settings is None:
+    if s3_settings is None:
         raise ClimatoologyUserError('Plugin was initialised without S3 settings')
     log.info('Computing slopes for paths')
 
@@ -42,7 +52,7 @@ def compute_slope_analysis(
         raise ClimatoologyUserError('No linear paths to calculate slope for.')
 
     # Calculate the slope for each path segment.
-    paths_with_slopes = get_paths_slopes(line_string_paths, s3settings, segment_length=segment_length, id_col='@osmId')
+    paths_with_slopes = get_paths_slopes(line_string_paths, s3_settings, segment_length=segment_length, id_col='@osmId')
     paths_with_slopes['slope'] = paths_with_slopes['slope'].abs()
 
     smoothed_slopes = merge_similar_slopes(paths_with_slopes, id_col='@osmId')

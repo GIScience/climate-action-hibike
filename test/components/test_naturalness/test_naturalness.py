@@ -8,7 +8,13 @@ from climatoology.utility.naturalness import NaturalnessIndex
 from plotly.graph_objects import Figure
 from pyproj import CRS
 
-from bikeability.components.naturalness import _preprocess_path_lines, get_naturalness, summarise_naturalness
+from bikeability.components.naturalness import (
+    _preprocess_path_lines,
+    compute_naturalness,
+    get_naturalness,
+    summarise_naturalness,
+)
+from bikeability.components.utils.utils import IndicatorError
 
 
 @pytest.fixture
@@ -83,6 +89,13 @@ def test_get_naturalness(naturalness_utility_mock, naturalness_test_lines, natur
     )
 
     gpdtest.assert_geodataframe_equal(computed_naturalness, expected_naturalness, check_like=True)
+
+
+def test_compute_naturalness_without_naturalness_utility(naturalness_test_lines, default_aoi, compute_resources):
+    with pytest.raises(IndicatorError):
+        compute_naturalness(
+            aoi=default_aoi, resources=compute_resources, paths=naturalness_test_lines, naturalness_utility=None
+        )
 
 
 def test_get_naturalness_without_naturalness_utility(naturalness_test_lines):

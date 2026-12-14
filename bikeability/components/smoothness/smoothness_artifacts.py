@@ -5,8 +5,16 @@ from climatoology.base.artifact import Artifact, ArtifactMetadata
 from climatoology.base.artifact_creators import create_vector_artifact
 from climatoology.base.computation import ComputationResources
 
-from bikeability.components.smoothness.smoothness import SmoothnessCategory
-from bikeability.components.utils.utils import Topics
+from bikeability.components.smoothness.smoothness import SmoothnessCategory, get_smoothness
+from bikeability.components.utils.utils import IndicatorError, Topics
+
+
+def compute_smoothness(paths: gpd.GeoDataFrame, resources: ComputationResources) -> list[Artifact] | None:
+    try:
+        smoothness_paths = get_smoothness(paths)
+        return [build_smoothness_artifact(smoothness_paths, resources)]
+    except Exception as e:
+        raise IndicatorError(e, indicator_name='Smoothness')
 
 
 def build_smoothness_artifact(

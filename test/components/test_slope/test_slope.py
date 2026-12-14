@@ -10,7 +10,8 @@ from climatoology.base.exception import ClimatoologyUserError
 from shapely import LineString
 
 from bikeability.components.path_sharing.path_sharing import PathSharing
-from bikeability.components.slope.slope_analysis import compute_slope_analysis, summarise_slope
+from bikeability.components.slope.slope_analysis import compute_slope, compute_slope_analysis, summarise_slope
+from bikeability.components.utils.utils import IndicatorError
 
 
 @pytest.fixture
@@ -53,7 +54,7 @@ def test_compute_slope_analysis_with_exact_values(
     test_slope_paths, elevation_mock, default_s3_settings, compute_resources
 ):
     artifacts = compute_slope_analysis(
-        paths=test_slope_paths, s3settings=default_s3_settings, resources=compute_resources, segment_length=60
+        paths=test_slope_paths, s3_settings=default_s3_settings, resources=compute_resources, segment_length=60
     )
 
     slopes = gpd.read_file(compute_resources.computation_dir / artifacts[0].filename)
@@ -74,8 +75,13 @@ def test_compute_slope_analysis_with_exact_values(
 
 
 def test_compute_slope_fail_without_s3settings(default_paths, compute_resources):
+    with pytest.raises(IndicatorError):
+        compute_slope(paths=default_paths, resources=compute_resources, s3_settings=None)
+
+
+def test_compute_slope_analysis_fail_without_s3settings(default_paths, compute_resources):
     with pytest.raises(ClimatoologyUserError):
-        compute_slope_analysis(paths=default_paths, resources=compute_resources, s3settings=None)
+        compute_slope_analysis(paths=default_paths, resources=compute_resources, s3_settings=None)
 
 
 def test_summarise_slope(default_slopes_gdf):

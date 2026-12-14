@@ -3,15 +3,26 @@ import logging
 import geopandas as gpd
 import pandas as pd
 import plotly.graph_objects as go
+import shapely
 from climatoology.base.artifact import Artifact, ArtifactMetadata
 from climatoology.base.artifact_creators import create_plotly_chart_artifact
 from climatoology.base.computation import ComputationResources
 from pyproj import CRS
 
 from bikeability.components.path_sharing.path_sharing import PathSharing
-from bikeability.components.utils.utils import Topics, calculate_length
+from bikeability.components.utils.utils import IndicatorError, Topics, calculate_length, get_utm_zone
 
 log = logging.getLogger(__name__)
+
+
+def compute_aoi_summary_category(
+    paths: gpd.GeoDataFrame, aoi: shapely.MultiPolygon, resources: ComputationResources
+) -> list[Artifact] | None:
+    try:
+        aoi_summary_category_stacked_bar = summarise_aoi(paths, get_utm_zone(aoi))
+        return [build_aoi_summary_category_stacked_bar_artifact(aoi_summary_category_stacked_bar, resources)]
+    except Exception as e:
+        raise IndicatorError(e, indicator_name='AOI Summary')
 
 
 def summarise_aoi(
