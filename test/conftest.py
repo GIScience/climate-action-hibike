@@ -106,10 +106,17 @@ def ohsome_client(request):
 
 
 @pytest.fixture
-def operator(default_settings, default_ors_settings, naturalness_utility_random_mock, default_s3_settings):
-    return OperatorBikeability(
-        default_settings, naturalness_utility_random_mock, default_ors_settings, default_s3_settings
+def operator(
+    default_settings, default_ors_settings, naturalness_utility_random_mock, default_s3_settings, ohsome_client
+):
+    operator = OperatorBikeability(
+        default_settings,
+        naturalness_utility_random_mock,
+        default_ors_settings,
+        default_s3_settings,
     )
+    operator.ohsome = ohsome_client
+    return operator
 
 
 @pytest.fixture
