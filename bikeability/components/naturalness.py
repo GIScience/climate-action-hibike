@@ -29,7 +29,7 @@ def compute_naturalness(
     paths: gpd.GeoDataFrame,
     naturalness_utility: NaturalnessUtility | None,
     aoi: shapely.MultiPolygon,
-) -> list[Artifact] | None:
+) -> list[Artifact] | IndicatorError:
     try:
         naturalness_paths = get_naturalness(paths, naturalness_utility, NaturalnessIndex.NDVI)
         naturalness_artifact = build_naturalness_artifact(naturalness_paths, resources)
@@ -40,7 +40,7 @@ def compute_naturalness(
         return [naturalness_artifact, naturalness_summary_bar_artifact]
 
     except Exception as e:
-        raise IndicatorError(e, indicator_name='Greenness')
+        return IndicatorError(e, indicator_name='Greenness')
 
 
 def _add_buffer_offset(path_line: shapely.LineString, is_0x: bool) -> shapely.LineString:

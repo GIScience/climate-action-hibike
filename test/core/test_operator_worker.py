@@ -6,18 +6,13 @@ from bikeability.components.utils.utils import IndicatorError
 
 def test_catch_indicator_exceptions_climatoology_error(operator, compute_resources):
     resources = compute_resources.model_copy(deep=True)
-    with operator.catch_indicator_exceptions(resources):
-        raise IndicatorError(error=ClimatoologyUserError('test'), indicator_name='test-indicator')
+    indicator_failures = [
+        IndicatorError(error=ClimatoologyUserError('test'), indicator_name='test-climatoology'),
+        IndicatorError(error=ValueError('test'), indicator_name='test-generic'),
+    ]
+    operator.record_indicator_exceptions(resources=resources, indicator_failures=indicator_failures)
 
-    assert resources.artifact_errors == {'test-indicator': 'test'}
-
-
-def test_catch_indicator_exception_generic_error(operator, compute_resources):
-    resources = compute_resources.model_copy(deep=True)
-    with operator.catch_indicator_exceptions(resources):
-        raise IndicatorError(error=ValueError('test'), indicator_name='test-indicator')
-
-    assert resources.artifact_errors == {'test-indicator': 'Whoops, something went wrong!'}
+    assert resources.artifact_errors == {'test-climatoology': 'test', 'test-generic': 'Whoops, something went wrong!'}
 
 
 @pytest.mark.vcr

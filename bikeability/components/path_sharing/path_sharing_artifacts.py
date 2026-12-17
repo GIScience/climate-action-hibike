@@ -13,11 +13,11 @@ def compute_path_sharing(
     paths: gpd.GeoDataFrame,
     resources: ComputationResources,
     cmap_name: str = 'coolwarm',
-) -> list[Artifact] | None:
+) -> list[Artifact] | IndicatorError:
     try:
         return build_path_sharing_artifact(paths, resources, cmap_name)
     except Exception as e:
-        raise IndicatorError(e, indicator_name='Path Sharing')
+        return IndicatorError(e, indicator_name='Path Sharing')
 
 
 def build_path_sharing_artifact(

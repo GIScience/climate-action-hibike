@@ -1,13 +1,11 @@
 import importlib
 import logging
-from collections.abc import Callable, Generator
-from contextlib import contextmanager
+from collections.abc import Callable
 from datetime import timedelta
 from functools import partial
 from importlib.resources import files
 from itertools import chain
 from multiprocessing.pool import ThreadPool
-from typing import final
 
 import geopandas as gpd
 import pandas as pd
@@ -216,37 +214,34 @@ class OperatorBikeability(BaseOperator[ComputeInputBikeability]):
             slope = partial(compute_slope, resources=resources, paths=paths, s3_settings=self.s3_settings)
             tasks.append(slope)
 
-        with self.catch_indicator_exceptions(resources):
-            with ThreadPool(processes=4) as pool:
-                results: list[list[Artifact] | None] = pool.map(lambda f: f(), tasks)
+        with ThreadPool(processes=4) as pool:
+            results: list[list[Artifact] | IndicatorError] = pool.map(lambda f: f(), tasks)
 
-        results_without_failures = filter(lambda x: x is not None, results)
+        results_without_failures = filter(lambda x: not isinstance(x, IndicatorError), results)
         artifacts = [artifact for artifact in chain.from_iterable(results_without_failures)]
+
+        indicator_failures = list(filter(lambda x: isinstance(x, IndicatorError), results))
+        self.record_indicator_exceptions(resources=resources, indicator_failures=indicator_failures)
+
         return artifacts
 
-    @final
     @staticmethod
-    @contextmanager
-    def catch_indicator_exceptions(computation_resources: ComputationResources) -> Generator[None, None, None]:
+    def record_indicator_exceptions(resources: ComputationResources, indicator_failures: list[IndicatorError]) -> None:
         """
-        Catch any IndicatorErrors in the statements within this context manager, without failing. If the inner code fails,
-        update the dictionary of `resources.artifact_errors` to include an item with:
+        Record IndicatorErrors in the computation's resources.
+        Updates the dictionary of `resources.artifact_errors` to include an item with:
         - key: `indicator_name`
         - value: error message if the exception wrapped by `IndicatorError` is of type `ClimatoologyUserError` (otherwise a generic string)
 
-        Use it as, for example `with catch_indicator_exceptions(computation_resources=resources):
-
-        :param computation_resources: the `ComputationResources` containing computation-specific attributes.
+        :param resources: the `ComputationResources` containing computation-specific attributes.
+        :param indicator_failures: list of `IndicatorError`s
         """
-        try:
-            yield
-        except IndicatorError as e:
-            if isinstance(e.error, ClimatoologyUserError):
-                msg = str(e.error)
+        for error in indicator_failures:
+            if isinstance(error.error, ClimatoologyUserError):
+                msg = str(error.error)
             else:
                 msg = 'Whoops, something went wrong!'
-            computation_resources.artifact_errors[e.indicator_name] = msg
-            log.error(f'{e.indicator_name} computation failed', exc_info=e)
+            resources.artifact_errors[error.indicator_name] = msg
 
     def get_paths(self, aoi: shapely.MultiPolygon) -> gpd.GeoDataFrame:
         log.debug('Extracting paths')

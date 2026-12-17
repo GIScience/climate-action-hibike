@@ -92,10 +92,10 @@ def test_get_naturalness(naturalness_utility_mock, naturalness_test_lines, natur
 
 
 def test_compute_naturalness_without_naturalness_utility(naturalness_test_lines, default_aoi, compute_resources):
-    with pytest.raises(IndicatorError):
-        compute_naturalness(
-            aoi=default_aoi, resources=compute_resources, paths=naturalness_test_lines, naturalness_utility=None
-        )
+    received = compute_naturalness(
+        aoi=default_aoi, resources=compute_resources, paths=naturalness_test_lines, naturalness_utility=None
+    )
+    assert isinstance(received, IndicatorError)
 
 
 def test_get_naturalness_without_naturalness_utility(naturalness_test_lines):

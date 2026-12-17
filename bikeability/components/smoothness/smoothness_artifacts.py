@@ -9,12 +9,12 @@ from bikeability.components.smoothness.smoothness import SmoothnessCategory, get
 from bikeability.components.utils.utils import IndicatorError, Topics
 
 
-def compute_smoothness(paths: gpd.GeoDataFrame, resources: ComputationResources) -> list[Artifact] | None:
+def compute_smoothness(paths: gpd.GeoDataFrame, resources: ComputationResources) -> list[Artifact] | IndicatorError:
     try:
         smoothness_paths = get_smoothness(paths)
         return [build_smoothness_artifact(smoothness_paths, resources)]
     except Exception as e:
-        raise IndicatorError(e, indicator_name='Smoothness')
+        return IndicatorError(e, indicator_name='Smoothness')
 
 
 def build_smoothness_artifact(

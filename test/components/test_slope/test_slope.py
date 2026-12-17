@@ -75,8 +75,8 @@ def test_compute_slope_analysis_with_exact_values(
 
 
 def test_compute_slope_fail_without_s3settings(default_paths, compute_resources):
-    with pytest.raises(IndicatorError):
-        compute_slope(paths=default_paths, resources=compute_resources, s3_settings=None)
+    received = compute_slope(paths=default_paths, resources=compute_resources, s3_settings=None)
+    assert isinstance(received, IndicatorError)
 
 
 def test_compute_slope_analysis_fail_without_s3settings(default_paths, compute_resources):

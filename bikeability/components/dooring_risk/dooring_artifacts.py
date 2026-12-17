@@ -15,7 +15,7 @@ from bikeability.components.utils.utils import IndicatorError, Topics, get_buffe
 
 def compute_dooring_risk(
     aoi: shapely.MultiPolygon, paths: gpd.GeoDataFrame, resources: ComputationResources, ohsome: OhsomeClient
-) -> list[Artifact] | None:
+) -> list[Artifact] | IndicatorError:
     try:
         buffered_aoi = get_buffered_aoi(aoi)
         parallel_car_parking = get_parallel_parking(aoi=buffered_aoi, ohsome=ohsome)
@@ -25,7 +25,7 @@ def compute_dooring_risk(
         dooring_risk_stacked_bar_artifact = build_dooring_risk_stacked_bar_artifact(dooring_risk_stacked_bar, resources)
         return [dooring_risk_artifact, dooring_risk_stacked_bar_artifact]
     except Exception as e:
-        raise IndicatorError(e, indicator_name='Dooring Risk')
+        return IndicatorError(e, indicator_name='Dooring Risk')
 
 
 def build_dooring_artifact(

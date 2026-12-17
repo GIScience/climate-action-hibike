@@ -9,12 +9,12 @@ from bikeability.components.surface_types.surface_types import SurfaceType, get_
 from bikeability.components.utils.utils import IndicatorError, Topics
 
 
-def compute_surface_types(paths: gpd.GeoDataFrame, resources: ComputationResources) -> list[Artifact] | None:
+def compute_surface_types(paths: gpd.GeoDataFrame, resources: ComputationResources) -> list[Artifact] | IndicatorError:
     try:
         surface_type_paths = get_surface_types(paths)
         return [build_surface_types_artifact(surface_type_paths, resources)]
     except Exception as e:
-        raise IndicatorError(e, indicator_name='Surface Types')
+        return IndicatorError(e, indicator_name='Surface Types')
 
 
 def build_surface_types_artifact(

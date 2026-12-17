@@ -15,6 +15,7 @@ log = logging.getLogger(__name__)
 class IndicatorError(Exception):
     def __init__(self, error: Exception, indicator_name: str) -> None:
         super().__init__()
+        log.error(f'{indicator_name} failed with {error}')
         self.error = error
         self.indicator_name = indicator_name
 

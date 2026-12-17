@@ -23,12 +23,12 @@ log = logging.getLogger(__name__)
 
 def compute_slope(
     resources: ComputationResources, paths: gpd.GeoDataFrame, s3_settings: S3Settings | None
-) -> list[Artifact] | None:
+) -> list[Artifact] | IndicatorError:
     try:
         slope_artifacts = compute_slope_analysis(paths, s3_settings, resources)
         return slope_artifacts
     except Exception as e:
-        raise IndicatorError(e, indicator_name='Slope')
+        return IndicatorError(e, indicator_name='Slope')
 
 
 def compute_slope_analysis(

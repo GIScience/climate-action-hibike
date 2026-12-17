@@ -29,12 +29,12 @@ def compute_detour_factors(
     paths: gpd.GeoDataFrame,
     resources: ComputationResources,
     ors_settings: ORSSettings | None,
-) -> list[Artifact] | None:
+) -> list[Artifact] | IndicatorError:
     try:
         detour_artifacts = detour_factor_analysis(aoi, paths, ors_settings=ors_settings, resources=resources)
         return detour_artifacts
     except Exception as e:
-        raise IndicatorError(e, indicator_name='Detour Factors')
+        return IndicatorError(e, indicator_name='Detour Factors')
 
 
 def detour_factor_analysis(

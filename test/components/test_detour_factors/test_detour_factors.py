@@ -22,8 +22,10 @@ from bikeability.components.utils.utils import IndicatorError
 
 
 def test_compute_detour_factors_fail(default_aoi, default_paths, compute_resources):
-    with pytest.raises(IndicatorError):
-        compute_detour_factors(aoi=default_aoi, paths=default_paths, ors_settings=None, resources=compute_resources)
+    received = compute_detour_factors(
+        aoi=default_aoi, paths=default_paths, ors_settings=None, resources=compute_resources
+    )
+    assert isinstance(received, IndicatorError)
 
 
 def test_build_detour_factor_artifact(default_polygon_geometry, compute_resources):
