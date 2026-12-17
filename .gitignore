@@ -3,6 +3,7 @@
 .env.ors
 .env.s3
 .idea/
+.gitlab-ci-local/
 __pycache__/
 .pytest_cache/
 

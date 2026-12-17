@@ -11,7 +11,7 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 
 - Reintroduce path count check for AOI Size limit ([#186](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/186))
 - Set aoi size limit to area of bounding box of Cologne (roughly) ([#185](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/185))
-- update to mobility-tools v4 and openrouteservice v2.4 changed the base url schema for openrouteservice to default to `https://api.heigit.org`. Some endpoints require prepending `\openrouteservice` to their path, this should not be part of custom base urls to the public instance.
+- Update to mobility-tools v4 and openrouteservice v2.4 changed the base url schema for openrouteservice to default to `https://api.heigit.org`. Some endpoints require prepending `\openrouteservice` to their path, this should not be part of custom base urls to the public instance.
 - Reduce the resolution of the detour factors from h3 level 10 to level 9  ([#199](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/199))
 - Speed `merge_similar_slopes` up based on implementation in mobility-tools ([#198](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/198))
 - Parallelize the execution of all indicator code ([#200](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/169))
@@ -21,8 +21,9 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 - Remove `merge_similar_slopes` and implement it in mobility-tools 4.1.0 ([#198](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/198))
 
 ### Fixed
-- use separate color for PathSharing.CarsWithUnknownSpeed([#169](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/169))
+- Use separate color for PathSharing.CarsWithUnknownSpeed([#169](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/169))
 - Give error message for all indicator errors ([#191](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/191))
+- Fix CI to use buildah instead of k8s
 
 ### Added
 - Standalone mode
@@ -33,14 +34,14 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 - Assume service roads are not intended bike infrastructure if they aren't explicitly marked as cycling accessible or if their purpose makes them suitable for bike access ([#172](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/172))
 - Reduced size of docker image by using python-slim, multi-stage build, and including only the required files
 - Update dockerfile to simplify and correct poetry installing location
-- added data source to methodology for Greenness
-- added actual plugin authors
-- merged path sharing category for shared with cars up to 15km/h into shared with cars up to 30 km/h ([#160](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/160))
-- reworked colour assignment through the various categorical artifacts based on the base class `ColorCategories`
-- changed colour of category shared with cars of unknown speed to match the highest speed category
+- Added data source to methodology for Greenness
+- Added actual plugin authors
+- Merged path sharing category for shared with cars up to 15km/h into shared with cars up to 30 km/h ([#160](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/160))
+- Reworked colour assignment through the various categorical artifacts based on the base class `ColorCategories`
+- Changed colour of category shared with cars of unknown speed to match the highest speed category
 
 ### Fixed
-- changed description of dooring risk indicator to match categories
+- Changed description of dooring risk indicator to match categories
 - Fix the greenness indicator failure caused by nan values ([#176](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/work_items/176))
 
 ## [3.1.0](https://gitlab.heigit.org/climate-action/plugins/bikeability/-/releases/3.1.0) - 2026-09-09
