@@ -60,4 +60,5 @@ WORKDIR $WD
 COPY --from=builder --chown=$USER $WD $WD
 ENV PATH="$WD/.venv/bin:$PATH"
 
-ENTRYPOINT ["plugin", "start"]
+ENTRYPOINT ["plugin"]
+CMD ["start"]
