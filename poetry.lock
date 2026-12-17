@@ -216,18 +216,18 @@ files = [
 
 [[package]]
 name = "boto3"
-version = "1.45.1"
+version = "1.45.2"
 description = "The AWS SDK for Python (Boto3)"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "boto3-1.45.1-py3-none-any.whl", hash = "sha256:d8fbe5594a579a03c796b0639ee73186c625c7ed631b157294fce5aa7c1d5bc7"},
-    {file = "boto3-1.45.1.tar.gz", hash = "sha256:ce56e9005d56212cfc99b19a19c762d4bf21cf2a282db3a9762d10acf3e2ea2c"},
+    {file = "boto3-1.45.2-py3-none-any.whl", hash = "sha256:d657bb4ad994863fe4887b0be689d1c68f269d8c5794a5c18dca8994eca1b350"},
+    {file = "boto3-1.45.2.tar.gz", hash = "sha256:a9d1eca32d65f654be98d89f4713c402ae663dd0687b229e4ac98b0de9ce1106"},
 ]
 
 [package.dependencies]
-botocore = ">=1.45.1,<1.46.0"
+botocore = ">=1.45.2,<1.46.0"
 jmespath = ">=0.7.1,<2.0.0"
 s3transfer = ">=0.19.0,<0.20.0"
 
@@ -236,14 +236,14 @@ crt = ["botocore[crt] (>=1.21.0,<2.0a0)"]
 
 [[package]]
 name = "botocore"
-version = "1.45.1"
+version = "1.45.2"
 description = "Low-level, data-driven core of boto 3."
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "botocore-1.45.1-py3-none-any.whl", hash = "sha256:d833853ec5bf8d2385d2dd5e322082503471c3061e3111bbb610cd42e6f041f8"},
-    {file = "botocore-1.45.1.tar.gz", hash = "sha256:f05c00d52dd393d1c7bebb7426c8ef27d2aed1136b31038600ec52eefdccdae4"},
+    {file = "botocore-1.45.2-py3-none-any.whl", hash = "sha256:6c9f7b49c613e695b5f1be5616b58f109978acbe3b6d9deba7ca073c02846e76"},
+    {file = "botocore-1.45.2.tar.gz", hash = "sha256:5e4592401f31ea60f9bca621af15c6d1bf51e15c014ddef5f906e93298b4a8c6"},
 ]
 
 [package.dependencies]
@@ -607,7 +607,7 @@ test = ["pytest-cov"]
 
 [[package]]
 name = "climatoology"
-version = "7.6.0"
+version = "7.7.0"
 description = "This package provides the underlying functionality to implement Climate Action Operators and Plugins and to interact with the backend."
 optional = false
 python-versions = ">=3.13,<3.14"
@@ -623,8 +623,8 @@ alembic-utils = ">=0.8.0,<0.9.0"
 babel = ">=2.0.0,<3.0.0"
 bibtexparser = ">=2.0.0,<3.0.0"
 boto3 = ">=1.0.0,<2.0.0"
-celery = {version = ">=5.0.0,<6.0.0", extras = ["sqlalchemy"]}
-geoalchemy2 = ">=0.20.0,<0.21.0"
+celery = {version = ">=5.0.0,<5.8.0", extras = ["sqlalchemy"]}
+geoalchemy2 = ">=0.21.0,<0.22.0"
 geojson-pydantic = ">=2.0.0,<3.0.0"
 geopandas = ">=1.0.0,<2.0.0"
 kombu = ">=5.0.0,<6.0.0"
@@ -647,16 +647,17 @@ sentinelhub = ">=3.0.0,<4.0.0"
 shapely = ">=2.0.0,<3.0.0"
 sqlalchemy = {version = ">=2.0.0,<3.0.0", extras = ["postgresql-psycopgbinary"]}
 sqlalchemy-utils = ">=0.43.0,<0.44.0"
+tippecanoe = ">=2.0.0,<3.0.0"
 urllib3 = ">=2.0.0,<3.0.0"
 
 [package.extras]
-fixtures = ["freezegun (>=1.0.0,<2.0.0)", "moto[s3] (>=5.0.0,<6.0.0)", "pytest (>=9.0.0,<10.0.0)", "pytest-alembic (>=0.13.0,<0.14.0)", "pytest-mock (>=3.0.0,<4.0.0)", "pytest-postgresql (>=9.0.0,<10.0.0)", "responses (>=0.26.0,<0.27.0)"]
+fixtures = ["freezegun (>=1.0.0,<2.0.0)", "moto[s3] (>=5.0.0,<6.0.0)", "pytest (>=9.0.0,<10.0.0)", "pytest-alembic (>=0.13.0,<0.14.0)", "pytest-mock (>=3.0.0,<4.0.0)", "pytest-postgresql (>=10.0.0,<11.0.0)", "responses (>=0.26.0,<0.27.0)"]
 
 [package.source]
 type = "git"
 url = "https://gitlab.heigit.org/climate-action/climatoology"
-reference = "7.6.0"
-resolved_reference = "14c6e188fd19ad72ee8bb22e785edff9cd5772ad"
+reference = "7.7.0"
+resolved_reference = "b524ce31632b648b75335fd1ad2d77806a0a73a3"
 
 [[package]]
 name = "colorama"
@@ -1061,14 +1062,14 @@ woff = ["brotli (>=1.2.1) ; platform_python_implementation == \"CPython\"", "bro
 
 [[package]]
 name = "geoalchemy2"
-version = "0.20.0"
+version = "0.21.0"
 description = "Using SQLAlchemy with Spatial Databases"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "geoalchemy2-0.20.0-py3-none-any.whl", hash = "sha256:1489a1d106519542a79c97cd0b4c537d80462c353610ebc2429cf2c43daac717"},
-    {file = "geoalchemy2-0.20.0.tar.gz", hash = "sha256:450f427f4bc3cf2d5ddee0af3763aed0f3eea2384e7c9a99798d8f1508279322"},
+    {file = "geoalchemy2-0.21.0-py3-none-any.whl", hash = "sha256:be189cf948a5987fa1d2ac8c8729330194f1c9c92efdbfb07a3df32854841b34"},
+    {file = "geoalchemy2-0.21.0.tar.gz", hash = "sha256:f6e458b7b6af6194d698a5bd4a45550b8f851bf3e4326b0d61b2a7b83ec1c6a4"},
 ]
 
 [package.dependencies]
@@ -1077,6 +1078,7 @@ SQLAlchemy = ">=1.4"
 
 [package.extras]
 shapely = ["Shapely (>=1.7)"]
+wkb-wkt-converter = ["wkb-wkt-converter (>=0.6.3)"]
 
 [[package]]
 name = "geojson-pydantic"
@@ -2065,7 +2067,6 @@ develop = false
 [package.dependencies]
 geopandas = ">=1.1.4"
 httpx = ">=0.28.1"
-ohsome = ">=0.5.0"
 pandas = ">=2.1.3"
 pyarrow = ">=23.0.0"
 shapely = ">=2.1.2"
@@ -2074,7 +2075,7 @@ shapely = ">=2.1.2"
 type = "git"
 url = "https://gitlab.heigit.org/climate-action/utilities/ohsome-py2"
 reference = "HEAD"
-resolved_reference = "31ef518fafd9a1b4ae929ba3ad4fcb0b431b4bd8"
+resolved_reference = "e84026c3f8b0c4b0c7e5ace6d75f718b4de3dd68"
 
 [[package]]
 name = "openrouteservice"
@@ -3424,14 +3425,14 @@ crt = ["botocore[crt] (>=1.37.4,<2.0a0)"]
 
 [[package]]
 name = "semver"
-version = "3.2.1"
+version = "3.2.2"
 description = "Python helper for Semantic Versioning (https://semver.org)"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "semver-3.2.1-py3-none-any.whl", hash = "sha256:51f2a9e3d7104549ee62a6e8951a9bcec81d4b9b99b4525b268ce2d42f137278"},
-    {file = "semver-3.2.1.tar.gz", hash = "sha256:0758c6e930eaa92d1fa6522cdfaed9f1d7d960e969e690a9438bbcf87fbe8cde"},
+    {file = "semver-3.2.2-py3-none-any.whl", hash = "sha256:7ae23e812c4c274ddc842d5a4283b24d0da11418c2957ffb0c29220c4c36012c"},
+    {file = "semver-3.2.2.tar.gz", hash = "sha256:ac792a1e542488942e6f13c86a5357c32aa2563a7c5f40b05fd5ff6ef6049dc1"},
 ]
 
 [package.extras]
@@ -3876,6 +3877,28 @@ xml = ["lxml"]
 zarr = ["fsspec", "kerchunk", "zarr (>=3.3.0)"]
 
 [[package]]
+name = "tippecanoe"
+version = "2.72.0"
+description = "Builds vector tilesets from large (or small) collections of GeoJSON, FlatGeobuf, or CSV features"
+optional = false
+python-versions = ">=3.7"
+groups = ["main"]
+files = [
+    {file = "tippecanoe-2.72.0-py2.py3-none-macosx_10_14_x86_64.whl", hash = "sha256:2316b800fdec59d85c24726d4fe910c3f822af067a825f8d2d5579a8815627be"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-macosx_11_0_arm64.whl", hash = "sha256:958b1ba08a06f416690a21714a22ca40462f1251d2d2821dea7624a9034da1f3"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:2c27c220467df763ac75f4643d84315d9e933c76aad7c7599238cf42be713eec"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:4d8f5c576b8cefc3f83eff679c55f6484a1d421b055e3ec1e7d340ffcf0ce3cc"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:0dcc13af896ea7c369a09627009a7181cc36136aef29d80874469e1aac75cc94"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:cd35371d108b6a3f75517ca10b461c3c0a6110797d5b465ff504fee149136179"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:d5edbb8021617ee4adac5e23c74c470c347697b6ced43a08ae4aeb61b76b1a89"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-musllinux_1_2_i686.whl", hash = "sha256:79e1055037372f4ee55672c2fe21d6de32a6376935f9cf1154f37549dfa11cb1"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-musllinux_1_2_ppc64le.whl", hash = "sha256:3fcfd34f52b55d63d3c28780288e0f9c941bdf475abe98108aadf638a9361831"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-musllinux_1_2_s390x.whl", hash = "sha256:0e59dd25192407cc19f978637a0d04b2f0eae98daf4f93968f24a0883f7f18d6"},
+    {file = "tippecanoe-2.72.0-py2.py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:77b5d0606bf73b5afd378b62c11e4fbfa52ad1609bd9f1094ef4ddf231457326"},
+    {file = "tippecanoe-2.72.0.tar.gz", hash = "sha256:89a1878a368694097cf02adb66774f9f1832f438bd4791c9e37eb3d39c245c25"},
+]
+
+[[package]]
 name = "toml"
 version = "0.10.2"
 description = "Python Library for Tom's Obvious, Minimal Language"
@@ -3997,14 +4020,14 @@ telegram = ["envwrap (>=1.1,<2.0)", "requests"]
 
 [[package]]
 name = "types-pytz"
-version = "2026.6.0.20261206"
+version = "2026.6.0.20261217"
 description = "Typing stubs for pytz"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "types_pytz-2026.6.0.20261206-py3-none-any.whl", hash = "sha256:e099103b2a0599e44ac5fcde1810d1505c71942b2edd687f6067fcbabdd78b08"},
-    {file = "types_pytz-2026.6.0.20261206.tar.gz", hash = "sha256:0f431501c84bfdd83814246e0e499c62545b2032b95e58fdbc60c25c8e06eb59"},
+    {file = "types_pytz-2026.6.0.20261217-py3-none-any.whl", hash = "sha256:42a6e7e34a2a3ba4b2666307dd28ca128caade5a7aedf892365ca43a6dc717ca"},
+    {file = "types_pytz-2026.6.0.20261217.tar.gz", hash = "sha256:09ae2f3948cc65f6d521847441df455e4eaaaa3fcb56b7c7e858a53f19c302f1"},
 ]
 
 [[package]]
@@ -4319,4 +4342,4 @@ dev = ["pytest", "setuptools"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13.5,<3.14"
-content-hash = "0948b5040f68efbb7895da185c1fb2d90d4e92e727a4035ddce3064f6db57d81"
+content-hash = "8e46b8527deb0027619796873f956358be55ad582df7e63b1c9c0fd227bc90a1"
